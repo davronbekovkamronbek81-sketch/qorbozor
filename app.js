@@ -1,6 +1,9 @@
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const shot=n=>`<img src="img/${n}.jpg" alt="" width="640" height="640" loading="lazy">`;
-const pic=p=>p.img?`<img src="${esc(p.img)}" alt="" width="640" height="640" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${CATS[p.cat].bg}"/><path d="M60 72h20l8-12h24l8 12h20v62H60z" fill="none" stroke="#526b7a" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="102" r="17" fill="none" stroke="#526b7a" stroke-width="6"/></svg>`;
+// namuna sahifada suratlar faylning oʻzida (IMGS), serverda esa public/img papkasida
+const SRC={};for(const n in IMGS){const b=atob(IMGS[n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);SRC[`img/${n}.jpg`]=URL.createObjectURL(new Blob([u],{type:'image/jpeg'}))}
+const src=u=>SRC[u]||u;if(SRC['img/manzara.jpg'])document.documentElement.style.setProperty('--manzara',`url(${SRC['img/manzara.jpg']})`);
+const shot=n=>`<img src="${src(`img/${n}.jpg`)}" alt="" width="640" height="640" loading="${LIVE?'lazy':'eager'}">`;
+const pic=p=>p.img?`<img src="${esc(src(p.img))}" alt="" width="640" height="640" loading="${LIVE?'lazy':'eager'}">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${CATS[p.cat].bg}"/><path d="M60 72h20l8-12h24l8 12h20v62H60z" fill="none" stroke="#526b7a" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="102" r="17" fill="none" stroke="#526b7a" stroke-width="6"/></svg>`;
 let SHIP=25e3,FREE=5e5;
 const $=(q,e=document)=>e.querySelector(q),main=$('main');
 const KEY=LIVE?'qorbozor-live':'qorbozor1',S={cart:[],fav:[],cmp:[],seen:[],orders:[],mine:[],rev:{},hist:[],me:{name:'',phone:'',city:'Toshkent',addr:'',point:1},promo:'',cyr:false,snow:null};

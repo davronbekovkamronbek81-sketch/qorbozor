@@ -4,6 +4,7 @@
 <meta name="description" content="Qorbozor: onlayn doʻkon, punktga bepul yetkazish.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
 <style>
+:root{--manzara:url(img/manzara.jpg)}
 :root{color-scheme:light;--night:#0f3349;--night2:#174b63;--ice:#eaf4f8;--ink:#11293a;--mute:#526b7a;--line:#d5e3ea;--anor:#c81e3c;--anor2:#a3132e;--firuza:#0d7f8c;--card:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -46,7 +47,7 @@ svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:currentColor;strok
 .tab{display:none}
 /* hero */
 .hero{position:relative;height:clamp(420px,46vw,600px);overflow:hidden}
-#scene{display:none;position:absolute;top:0;left:0;right:0;height:calc(clamp(420px,46vw,600px) + 119px);z-index:0;background:linear-gradient(#0f3349 14%,#0f334980 42%,#0f334900 78%,#f4fafc00 90%,#f4fafc),linear-gradient(90deg,#0f3349d9,#0f334900 62%)}#scene::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#1c4d6c80,#1c4d6c26),url(img/manzara.jpg) center 60%/cover}.home #scene{display:block}
+#scene{display:none;position:absolute;top:0;left:0;right:0;height:calc(clamp(420px,46vw,600px) + 119px);z-index:0;background:linear-gradient(#0f3349 14%,#0f334980 42%,#0f334900 78%,#f4fafc00 90%,#f4fafc),linear-gradient(90deg,#0f3349d9,#0f334900 62%)}#scene::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#1c4d6c80,#1c4d6c26),var(--manzara) center 60%/cover}.home #scene{display:block}
 .hero .wrap{position:relative;padding-top:clamp(34px,6vw,84px)}
 .hero h1{font-size:clamp(31px,4.6vw,52px);line-height:1.05;max-width:11em}
 .hero .wrap{text-shadow:0 1px 14px #0f3349}.hero .btn{text-shadow:none}.hero p{max-width:31em;margin:16px 0 24px;font-size:17px;text-shadow:0 1px 10px #0f3349}
@@ -134,6 +135,7 @@ footer{margin-top:clamp(34px,5vw,64px);background:#f4fafc;color:var(--ink);paddi
 <script>
 {
 const LIVE=true;
+const IMGS={};
 const CATS={
 bayram:{n:'Yangi yil',bg:'#e6f1ea',ic:'archa'},elektronika:{n:'Elektronika',bg:'#dfecf3',ic:'quloqchin'},texnika:{n:'Maishiy texnika',bg:'#e7edf0',ic:'choynak-elektr'},
 kiyim:{n:'Kiyim',bg:'#f6e6e4',ic:'sharf'},poyabzal:{n:'Poyabzal',bg:'#f2eadf',ic:'etik'},gozallik:{n:'Goʻzallik',bg:'#fae6ea',ic:'lab-boyogi'},
@@ -190,8 +192,11 @@ const PLAN={3:0,6:.08,12:.18,24:.36};
 const FAQ=[['Qanday buyurtma beraman?','Mahsulotni savatga qoʻshing, savatda «Rasmiylashtirish»ni bosing, punkt yoki kuryerni tanlang va toʻlov usulini belgilang.'],['Yetkazib berish qancha turadi?','Topshirish punktiga yetkazish bepul. Kuryer 25 000 soʻm, 500 000 soʻmdan oshgan buyurtmada bepul.'],['Boʻlib toʻlash qanday ishlaydi?','Rasmiylashtirishda «Boʻlib toʻlash»ni va muddatni tanlang: 3 oyga ustama yoʻq, 6 oyga 8%, 12 oyga 18%, 24 oyga 36%. Oylik toʻlov mahsulot sahifasida koʻrinadi.'],['Mahsulotni qaytarsam boʻladimi?','Ha, 10 kun ichida. Buyurtmalar sahifasida yetib kelgan buyurtma yonidagi «Qaytarish» tugmasini bosing.'],['Promokodni qayerga yozaman?','Savatdagi «Promokod» maydoniga. Hozir QOR10 kodi 10% chegirma beradi.'],['Buyurtmani qanday bekor qilaman?','Buyurtma yoʻlga chiqquncha «Buyurtmalarim» sahifasida bekor qilish mumkin.'],['Sotuvchi boʻlish uchun nima kerak?','«Sotuvchi kabineti»ga kiring, mahsulot nomi, narxi va rasmini qoʻshing. Mahsulot darhol katalogda chiqadi.']];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const shot=n=>`<img src="img/${n}.jpg" alt="" width="640" height="640" loading="lazy">`;
-const pic=p=>p.img?`<img src="${esc(p.img)}" alt="" width="640" height="640" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${CATS[p.cat].bg}"/><path d="M60 72h20l8-12h24l8 12h20v62H60z" fill="none" stroke="#526b7a" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="102" r="17" fill="none" stroke="#526b7a" stroke-width="6"/></svg>`;
+// namuna sahifada suratlar faylning oʻzida (IMGS), serverda esa public/img papkasida
+const SRC={};for(const n in IMGS){const b=atob(IMGS[n]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);SRC[`img/${n}.jpg`]=URL.createObjectURL(new Blob([u],{type:'image/jpeg'}))}
+const src=u=>SRC[u]||u;if(SRC['img/manzara.jpg'])document.documentElement.style.setProperty('--manzara',`url(${SRC['img/manzara.jpg']})`);
+const shot=n=>`<img src="${src(`img/${n}.jpg`)}" alt="" width="640" height="640" loading="${LIVE?'lazy':'eager'}">`;
+const pic=p=>p.img?`<img src="${esc(src(p.img))}" alt="" width="640" height="640" loading="${LIVE?'lazy':'eager'}">`:`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${CATS[p.cat].bg}"/><path d="M60 72h20l8-12h24l8 12h20v62H60z" fill="none" stroke="#526b7a" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="102" r="17" fill="none" stroke="#526b7a" stroke-width="6"/></svg>`;
 let SHIP=25e3,FREE=5e5;
 const $=(q,e=document)=>e.querySelector(q),main=$('main');
 const KEY=LIVE?'qorbozor-live':'qorbozor1',S={cart:[],fav:[],cmp:[],seen:[],orders:[],mine:[],rev:{},hist:[],me:{name:'',phone:'',city:'Toshkent',addr:'',point:1},promo:'',cyr:false,snow:null};
