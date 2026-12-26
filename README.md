@@ -76,12 +76,26 @@ Kalit yozilmagan toʻlov usuli saytda koʻrinmaydi.
 - Boshqaruv paneli → Sozlamalar: yetkazish narxi, bonus, komissiya, aloqa va rekvizitlarni yozing.
 - Xodimga «Mijozlar» boʻlimida **Xodim** huquqini bering: u faqat buyurtma va chatni koʻradi.
 - **Boʻlib toʻlash** doʻkonning oʻz nasiyasi: ariza tasdiqlanadi, oylik toʻlovlar qoʻlda belgilanadi. Bank ulanmagan, shuning uchun boshida oʻchiq turadi. Yoqishdan oldin qonuniy talablarini aniqlang.
-- **Telegram xabari:** `.env` da `TELEGRAM_BOT_TOKEN` va `TELEGRAM_CHAT_ID`. Xabarda faqat buyurtma raqami va summa boʻladi.
+- **Telegram:** 6-boʻlimga qarang. Xodimlarga boradigan xabarda mijoz ismi, telefoni va manzili boʻlmaydi.
 - Xarid qoidalari va maxfiylik sahifalari namuna matn, ularni yurist bilan koʻrib chiqing.
 - **Fiskal chek:** mahsulotning MXIK kodi va QQS maʼlumotini Payme/Click ga uzatish hali qoʻshilmagan. Tartibini ularning menejeridan soʻrang.
-- **SMS tasdiqlash yoʻq:** hisob telefon va parol bilan ochiladi, raqam egasi tekshirilmaydi. Parolni unutgan mijozga administrator yangi parol beradi.
+- **SMS tasdiqlash yoʻq:** hisob telefon va parol bilan ochiladi, raqam egasi tekshirilmaydi. Parolni unutgan mijozga administrator yoki bot (`/parol`) yangi parol beradi. Telegram orqali kirganda raqamni Telegram tasdiqlaydi.
 - **Pul qaytarish** Payme yoki Click kabinetidan qilinadi. Payme qaytarganda buyurtma oʻzi yangilanadi, Clickda «Pul qaytarildi»ni bosasiz.
 - Sotuvchi balansi saytda hisoblanadi, pulni oʻzingiz oʻtkazib, «Oʻtkazildi»ni bosasiz.
+
+## 6. Telegram bot va Mini App
+
+**Haqiqiy doʻkon.** `.env` ga `TELEGRAM_BOT_TOKEN` ni yozing (`BASE_URL` https boʻlishi shart) va serverni qayta ishga tushiring. Server oʻzi:
+
+- botning pastki chap burchagiga «Doʻkon» tugmasini qoʻyadi, `/start` ga javob beradi;
+- mijozni Telegramdagi raqami bilan parolsiz kiritadi;
+- buyurtma holati va olish kodini mijozga, yangi buyurtma xabarini administrator va xodimlarga yuboradi (ular ham botga oʻz raqamini bir marta yuborishi kerak);
+- botga yozilgan savolni yordam chatiga oʻtkazadi, javobni botga qaytaradi;
+- `/parol` buyrugʻi bilan saytga yangi parol beradi.
+
+Bitta tokenni bir vaqtda faqat bitta dastur ishlatsin. Tokenni hech kimga yubormang, GitHubga qoʻymang.
+
+**Sinov koʻrinishi (serversiz).** GitHub → Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save. Mini App manzili: `https://<login>.github.io/<repo>/mini/`. Buyurtmalar faqat xaridorning telefonida qoladi, doʻkon egasiga kelmaydi.
 
 ## Fayllar
 

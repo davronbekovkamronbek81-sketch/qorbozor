@@ -2,10 +2,10 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=(q,e=document)=>e.querySelector(q),main=$('main');
 // sinov saytida suratlar faylning oʻzida (IMGS), serverda esa public/img papkasida
-const SRC={};const src=u=>{const n=/^img\/([\w-]+)\.webp$/.exec(u)?.[1];if(!n||!IMGS[n])return u||'';if(!SRC[n]){const b=atob(IMGS[n]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);SRC[n]=URL.createObjectURL(new Blob([a],{type:'image/webp'}))}return SRC[n]};
+const SRC={};const src=u=>{const n=/^img\/([\w-]+)\.webp$/.exec(u)?.[1];if(!n||!IMGS[n])return u?(n?PICS:'')+u:'';if(!SRC[n]){const b=atob(IMGS[n]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);SRC[n]=URL.createObjectURL(new Blob([a],{type:'image/webp'}))}return SRC[n]};
 document.documentElement.style.setProperty('--manzara',`url("${src('img/manzara.webp')}")`);
 const NOPIC='<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#e7edf0"/><path d="M60 72h20l8-12h24l8 12h20v62H60z" fill="none" stroke="#526b7a" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="102" r="17" fill="none" stroke="#526b7a" stroke-width="6"/></svg>';
-const img=(u,x='')=>u?`<img src="${esc(src(u))}" alt="" width="640" height="640" loading="${DEMO?'eager':'lazy'}" ${x}>`:NOPIC,pic=p=>img(p.imgs[0]);
+const img=(u,x='')=>u?`<img src="${esc(src(u))}" alt="" width="640" height="640" loading="${DEMO&&!PICS?'eager':'lazy'}" ${x}>`:NOPIC,pic=p=>img(p.imgs[0]);
 
 // S: shu qurilmada saqlanadigan holat; bazadagi maʼlumotlar D ichida
 const KEY=DEMO?'qorbozor-sinov':'qorbozor',S={cart:[],fav:[],cmp:[],seen:[],hist:[],city:'Toshkent',point:0,promo:null,cyr:false,snow:null};
