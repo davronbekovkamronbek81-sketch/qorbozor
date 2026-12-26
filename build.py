@@ -7,4 +7,5 @@ def page(live):
     if live: h=re.sub(r'<p class="note">.*?</p>','<p class="note" id="contact"></p>',h); h=re.sub(r'<meta name="claude:search"[^>]*>','<meta name="description" content="Qorbozor: onlayn doʻkon, punktga bepul yetkazish.">',h)
     return h.replace('/*CSS*/',r('style.css')).replace('/*JS*/','\n'.join(js))
 os.makedirs('public',exist_ok=True)
-open('index.html','w',encoding='utf-8').write(page(False)); open('public/index.html','w',encoding='utf-8').write(page(True))
+# namuna sahifa ildizda turadi, suratlar esa public/img ichida
+open('index.html','w',encoding='utf-8').write(page(False).replace('img/','public/img/')); open('public/index.html','w',encoding='utf-8').write(page(True))
