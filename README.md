@@ -81,7 +81,7 @@ Kalit yozilmagan toʻlov usuli saytda koʻrinmaydi.
 - **Fiskal chek:** mahsulotning MXIK kodi va QQS maʼlumotini Payme/Click ga uzatish hali qoʻshilmagan. Tartibini ularning menejeridan soʻrang.
 - **SMS tasdiqlash yoʻq:** hisob telefon va parol bilan ochiladi, raqam egasi tekshirilmaydi. Parolni unutgan mijozga administrator yangi parol beradi.
 - **Pul qaytarish** Payme yoki Click kabinetidan qilinadi. Payme qaytarganda buyurtma oʻzi yangilanadi, Clickda «Pul qaytarildi»ni bosasiz.
-- Sotuvchi balansi saytda hisoblanadi, pulni oʻzingiz oʻtkazib, «Toʻlandi»ni bosasiz.
+- Sotuvchi balansi saytda hisoblanadi, pulni oʻzingiz oʻtkazib, «Oʻtkazildi»ni bosasiz.
 
 ## Fayllar
 
