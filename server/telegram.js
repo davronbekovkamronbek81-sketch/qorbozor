@@ -24,7 +24,7 @@ async function onMessage(m){const f=m.from,i=m.chat?.id;if(!f||f.is_bot||m.chat.
 if(m.contact){if(m.contact.user_id!==f.id)return say(i,'Faqat oʻzingizning raqamingizni yuboring: pastdagi tugmani bosing.',ask);
 try{const fresh=await shop.linkTg(f.id,m.contact.phone_number,[f.first_name,f.last_name].filter(Boolean).join(' '));say(i,fresh?'Hisobingiz ochildi.':'Shu raqamdagi hisobingiz ulandi. Uni siz ochmagan boʻlsangiz, /parol buyrugʻini yuboring: eski parol ishlamay qoladi.',{reply_markup:{remove_keyboard:true}});return say(i,'Buyurtma holati haqida shu yerga yozamiz.',open('Doʻkonni ochish'))}catch(e){if(!(e instanceof Bad))throw e;return say(i,'Hozircha faqat Oʻzbekiston raqamlari (+998) bilan hisob ochiladi.')}}
 const t=(m.text||'').trim(),u=shop.byTg(f.id),c=/^\/(\w+)(?:@\w+)?(?:\s+(\S+))?/.exec(t);
-if(c?.[1]=='start'){const h=/^[a-z]{2,20}(-\d{1,9})?$/.test(c[2]||'')?c[2]:'';say(i,'Assalomu alaykum! Qorbozor doʻkoniga xush kelibsiz.'+(HTTPS?'':' Doʻkon manzili hali ulanmagan.'),open(h.startsWith('mahsulot')?'Mahsulotni ochish':'Doʻkonni ochish',h));if(!u)say(i,'Buyurtma berish uchun raqamingizni bir marta yuboring. Parol kerak boʻlmaydi.',ask);return}
+if(c?.[1]=='start'){const h=/^[a-z]{2,20}(-\d{1,9})?$/.test(c[2]||'')?c[2]:'';say(i,'Assalomu alaykum! PROSKILL doʻkoniga xush kelibsiz.'+(HTTPS?'':' Doʻkon manzili hali ulanmagan.'),open(h.startsWith('mahsulot')?'Mahsulotni ochish':'Doʻkonni ochish',h));if(!u)say(i,'Buyurtma berish uchun raqamingizni bir marta yuboring. Parol kerak boʻlmaydi.',ask);return}
 if(c?.[1]=='id')return say(i,'Chat raqami: '+i);
 if(!u)return say(i,'Avval raqamingizni yuboring, keyin yozishamiz.',ask);
 if(u.blocked)return say(i,'Bu hisob yopilgan. Doʻkon bilan bogʻlaning.');
