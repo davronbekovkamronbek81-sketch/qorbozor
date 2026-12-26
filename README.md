@@ -95,7 +95,7 @@ Kalit yozilmagan toʻlov usuli saytda koʻrinmaydi.
 
 Bitta tokenni bir vaqtda faqat bitta dastur ishlatsin. Tokenni hech kimga yubormang, GitHubga qoʻymang.
 
-**Sinov koʻrinishi (serversiz).** GitHub → Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save. Mini App manzili: `https://<login>.github.io/<repo>/mini/`. Buyurtmalar faqat xaridorning telefonida qoladi, doʻkon egasiga kelmaydi.
+**Sinov koʻrinishi (serversiz).** GitHub Pages `gh-pages` shoxidan ishlaydi. Mini App manzili: `https://<login>.github.io/<repo>/mini/`. Saytni oʻzgartirgach, uni yangilash: `git push origin main:gh-pages`. Buyurtmalar faqat xaridorning telefonida qoladi, doʻkon egasiga kelmaydi.
 
 ## Fayllar
 
