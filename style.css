@@ -145,3 +145,6 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 @media print{#sky,#scene,header>*,footer,.tab,#demo,.btn,h1,#toast{display:none!important}body{background:#fff;padding:0}}
 
 .figs b{font-size:clamp(19px,2vw,26px);white-space:nowrap}.acc .figs{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+
+/* skript yuklanmay qolsa 3 soniyadan keyin chiqadi */
+.kut{padding-block:32px;visibility:hidden;animation:kut 0s 3s forwards}.kut .white{padding:28px;display:grid;gap:10px;max-width:640px}.kut h1{color:var(--ink);font-size:28px;margin:0}@keyframes kut{to{visibility:visible}}
