@@ -1,12 +1,15 @@
 // Payme Merchant API va Click SHOP API
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {get,all,run,tx} from './db.js';
-import {order,payable,paid,refunded,PAYME_TTL} from './orders.js';
+import {shop,S,BASE} from './shop.js';
+import {PAYME_TTL} from './core.js';
+const{order,payable,paid,refunded}=shop;
 const E=process.env,sha=s=>createHash('sha256').update(String(s)).digest(),same=(a,b)=>timingSafeEqual(sha(a),sha(b));
 export const online={payme:!!(E.PAYME_MERCHANT_ID&&E.PAYME_KEY),click:!!(E.CLICK_MERCHANT_ID&&E.CLICK_SERVICE_ID&&E.CLICK_SECRET_KEY)};
-export function payUrl(o,via,base){const back=base+'/#buyurtmalar';
+function payUrl(o,via){const back=BASE+'/#buyurtmalar';
 if(via=='payme')return(E.PAYME_TEST=='1'?'https://checkout.test.paycom.uz/':'https://checkout.paycom.uz/')+Buffer.from(`m=${E.PAYME_MERCHANT_ID};ac.order_id=${o.id};a=${o.sum*100};c=${back}`).toString('base64');
 return'https://my.click.uz/services/pay?'+new URLSearchParams({service_id:E.CLICK_SERVICE_ID,merchant_id:E.CLICK_MERCHANT_ID,amount:o.sum.toFixed(2),transaction_param:String(o.id),return_url:back})}
+S.online=online;S.payUrl=payUrl;
 
 /* ---- Payme ---- */
 class Rpc extends Error{constructor(code,uz,ru,en,data){super(en);this.e={code,message:{uz,ru,en},...(data?{data}:{})}}}

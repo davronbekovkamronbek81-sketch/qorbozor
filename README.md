@@ -1,8 +1,14 @@
-# Qorbozor: ishga tushirish
+# Qorbozor
 
-Onlayn doʻkon: sayt, server, baza, Payme va Click bitta loyihada. Qoʻshimcha paket kerak emas, faqat **Node.js 22.13+**.
+Onlayn bozor: sayt, server, baza, Payme va Click bitta loyihada. Qoʻshimcha paket kerak emas, faqat **Node.js 22.13+**.
 
-## 1. Kompyuterda sinash
+`index.html` ni ikki marta bosib ochsangiz, sinov sayti ishlaydi: tepadagi tugmalar bilan xaridor, sotuvchi va administrator boʻlib koʻriladi. U yerdagi savdo oʻylab topilgan, maʼlumot faqat shu brauzerda turadi. Haqiqiy doʻkon quyidagi server orqali ishlaydi.
+
+**Xaridor:** qidiruv, filtrlar, oʻlcham va rang, suratlar galereyasi, taqqoslash, sevimlilar, savat, promokod, punkt yoki kuryer (kun va vaqt bilan), Payme, Click, naqd, boʻlib toʻlash, buyurtma holati, olish kodi, chek, qaytarish, suratli sharh, savol-javob, bonus va keshbek, doʻstni taklif qilish, sovgʻa kartasi, narx tushsa yoki sotuvga chiqsa xabar, yordam chati, lotin va kirill.
+**Sotuvchi:** doʻkon sahifasi, mahsulot qoʻshish (6 surat, oʻlchamlar, aksiya), buyurtmalar, savollarga javob, savdo grafigi, balans va pul yechish soʻrovi.
+**Boshqaruv:** hisobot, buyurtmalar va jadval (CSV), mahsulotlarni tekshirish, mijozlar, xodim huquqi, doʻkonlar, chat, promokod, sovgʻa kartasi, punkt, turkum, banner, narx va foiz sozlamalari.
+
+## 1. Kompyuterda ishga tushirish
 
 ```bash
 cp .env.example .env
@@ -67,13 +73,17 @@ Kalit yozilmagan toʻlov usuli saytda koʻrinmaydi.
 ## 5. Haqiqiy savdodan oldin
 
 - `npm run unseed` namuna mahsulot, punkt va promokodni olib tashlaydi. Oʻz mahsulotlaringizni «Sotuvchi kabineti»dan qoʻshing.
-- `SHOP_CONTACT` ga doʻkon rekvizitlari va aloqa raqamini yozing.
+- Boshqaruv paneli → Sozlamalar: yetkazish narxi, bonus, komissiya, aloqa va rekvizitlarni yozing.
+- Xodimga «Mijozlar» boʻlimida **Xodim** huquqini bering: u faqat buyurtma va chatni koʻradi.
+- **Boʻlib toʻlash** doʻkonning oʻz nasiyasi: ariza tasdiqlanadi, oylik toʻlovlar qoʻlda belgilanadi. Bank ulanmagan, shuning uchun boshida oʻchiq turadi. Yoqishdan oldin qonuniy talablarini aniqlang.
+- **Telegram xabari:** `.env` da `TELEGRAM_BOT_TOKEN` va `TELEGRAM_CHAT_ID`. Xabarda faqat buyurtma raqami va summa boʻladi.
+- Xarid qoidalari va maxfiylik sahifalari namuna matn, ularni yurist bilan koʻrib chiqing.
 - **Fiskal chek:** mahsulotning MXIK kodi va QQS maʼlumotini Payme/Click ga uzatish hali qoʻshilmagan. Tartibini ularning menejeridan soʻrang.
-- **SMS tasdiqlash yoʻq:** hisob telefon va parol bilan ochiladi, raqam egasi tekshirilmaydi. Parol tiklash ham yoʻq.
+- **SMS tasdiqlash yoʻq:** hisob telefon va parol bilan ochiladi, raqam egasi tekshirilmaydi. Parolni unutgan mijozga administrator yangi parol beradi.
 - **Pul qaytarish** Payme yoki Click kabinetidan qilinadi. Payme qaytarganda buyurtma oʻzi yangilanadi, Clickda «Pul qaytarildi»ni bosasiz.
-- Sotuvchilarga pulni taqsimlash saytdan tashqarida hal qilinadi.
+- Sotuvchi balansi saytda hisoblanadi, pulni oʻzingiz oʻtkazib, «Toʻlandi»ni bosasiz.
 
 ## Fayllar
 
-`server/` server, baza, toʻlov · `public/` tayyor sayt · `app.js`, `live.js`, `data.js`, `style.css`, `shell.html` manba, oʻzgartirgach `python3 build.py` · `npm test` sinovlar.
+`server/core.js` doʻkonning butun qoidasi (server ham, sinov sayti ham shuni ishlatadi) · `server/` server, baza, toʻlov · `client/`, `style.css`, `shell.html`, `data.js` sayt manbasi, oʻzgartirgach `python3 build.py` · `public/` tayyor sayt · `vendor/` sinov sayti uchun sql.js (MIT) · `npm test` sinovlar.
 Suratlar CC BY litsenziyasida, mualliflari saytning «Suratlar mualliflari» sahifasida; bu sahifani suratlar ishlatilguncha saqlang.
