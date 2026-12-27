@@ -64,6 +64,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.
 document.addEventListener('keydown',e=>{if($('#zoom').open&&/Arrow(Left|Right)/.test(e.key)&&pop.l.length>1)ACT.znav(0,e.key=='ArrowLeft'?-1:1);else if(document.activeElement?.id=='gal'&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();const n=get(sel.id).imgs.length;ACT.shot(Math.max(0,Math.min(n-1,sel.k+(e.key=='ArrowLeft'?-1:1))))}});
 main.addEventListener('scroll',e=>{if(e.target.id=='gal'){const k=Math.round(e.target.scrollLeft/e.target.clientWidth);if(k!=sel.k){sel.k=k;document.querySelectorAll('.thumbs button').forEach((b,n)=>b.setAttribute('aria-pressed',n==k))}}},true);
 
+document.addEventListener('pointerdown',e=>{const l=e.target.closest?.('.big i');if(l){l.classList.remove('hop');void l.offsetWidth;l.classList.add('hop')}});
+
 /* ---- maydonlar va shakllar ---- */
 const setE=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,i)=>o[i],ed)[l]=v};
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(t.id=='q')return suggest();if(t.dataset.e)return setE(t.dataset.e,t.value);if(f&&t.tagName=='INPUT'&&t.type!='checkbox'){F[f]=t.value=t.value.replace(/\D/g,'');$('#res').innerHTML=results();$('#cnt').textContent=found().length+' ta mahsulot'}else if(t.id&&!f&&main.contains(t)&&!/radio|file/.test(t.type)&&!/^(c-|r-\d|o-(city|point|bonus))/.test(t.id))draft[t.id]=t.type=='checkbox'?t.checked:t.value});

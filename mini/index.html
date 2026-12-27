@@ -157,12 +157,20 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 .tg [data-a=print],.tg [data-a=logout]{display:none}
 .kut{padding-block:32px;visibility:hidden;animation:kut 0s 6s forwards}.kut .white{padding:28px;display:grid;gap:10px;max-width:640px}.kut h1{color:var(--ink);font-size:28px;margin:0}@keyframes kut{to{visibility:visible}}
 
-.brand{display:none}@media(max-width:760px){.brand{display:block;font:600 21px/1.2 Unbounded,sans-serif;margin-bottom:14px}.hero .wrap{padding-top:26px}}
 .logo b{white-space:nowrap}
 
-/* bosh sahifa suratidagi logotip: harflar ustida qor, tagida soya */
-.sign{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;align-items:center;gap:.16em;font:600 clamp(70px,9.4vw,138px)/1 Unbounded,"Golos Text",sans-serif;letter-spacing:-.03em;color:#c81e3c;pointer-events:none}.sign span{text-shadow:0 -.035em 0 #fff,0 -.06em .02em #fff,0 .05em .02em #7d1127,0 .13em .16em #0f334999}.sign svg{width:1.15em;height:1.15em;flex:none;filter:drop-shadow(0 .06em .08em #0f334999)}
-@media(max-width:760px){.sign{font-size:clamp(38px,13.6vw,92px);bottom:64px}.sign svg{position:absolute;bottom:calc(100% - .02em);width:1.5em;height:1.5em}}
+/* PROSKILL: harflar tepadan tushadi, ustidan yaltirash oʻtadi, bosilsa sakraydi */
+.hero .big{display:flex;max-width:none;width:max-content;font-size:clamp(46px,9.6vw,140px);line-height:1;letter-spacing:-.02em;color:#fff;margin-left:-.05em;cursor:default;user-select:none;-webkit-user-select:none}
+.big i{position:relative;display:block;font-style:normal;transform-origin:50% 100%;animation:tush .75s calc(var(--i)*.1s + .15s) cubic-bezier(.3,.7,.4,1) both}
+.big i::before,.big i::after{content:attr(data-l)}
+.big i::before{text-shadow:0 .018em 0 #c81e3c,0 .036em 0 #c81e3c,0 .054em 0 #b01a34,0 .072em 0 #97152b,0 .09em 0 #7d1127,0 .16em .14em #061a26b3}
+.big i::after{position:absolute;inset:0;text-shadow:none;color:transparent;background:linear-gradient(105deg,#0000 40%,#4fc3dc 47%,#c81e3c 53%,#0000 60%) 160% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:yalt 5.5s calc(var(--i)*.11s + 1.7s) ease-in-out infinite}
+.big.still i{animation:none}.big i.hop{animation:sakra .6s cubic-bezier(.3,.6,.4,1)}
+@keyframes tush{0%{transform:translateY(-3.2em) rotate(calc((var(--i) - 3.5)*7deg));opacity:0}25%{opacity:1}60%{transform:none}70%{transform:scale(1.1,.82)}84%{transform:translateY(-.09em) scale(.97,1.04)}100%{transform:none}}
+@keyframes yalt{0%{background-position:160% 0}32%,100%{background-position:-60% 0}}
+@keyframes sakra{0%{transform:scale(1.1,.82)}40%{transform:translateY(-.4em) rotate(-5deg)}75%{transform:scale(1.08,.88)}100%{transform:none}}
+@media(max-width:760px){.hero .big{font-size:min(14.6vw,92px)}.hero .wrap{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){.big i,.big i::after,.big i.hop{animation:none}}
 
 </style></head><body>
 <div id="scene" aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas>
@@ -534,7 +542,7 @@ let F=freshF(),show=24,sel={},star=5,plan=12,filtOpen=false,shots=[];
 const cols=()=>innerWidth<=760?2:Math.max(1,Math.floor((Math.min(innerWidth,1272)-14)/226));
 const popular=(a,b)=>b.sold-a.sold||b.rn-a.rn;
 function home(){const l=all(),n=cols()*(cols()<3?3:2),deals=l.filter(isDeal),sale=l.filter(p=>off(p)&&!isDeal(p)).sort((a,b)=>off(b)-off(a)).slice(0,12),seen=S.seen.map(get).filter(Boolean);
-return`<div class="hero"><div class="sign" role="img" aria-label="PROSKILL"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 16h30l-3 20H8z" fill="#c81e3c"/><path d="M13 17q0-12 7-12t7 12" fill="none" stroke="#fff" stroke-width="3"/><path d="M3 17q2-6 8-4 5-4 9 0 5-4 9 0 6-2 8 4-3 5-7 1-4 5-8 0-4 5-9 0-5 4-10-1z" fill="#fff"/><path d="M20 22v11M15.300 24.800l9.400 5.500M24.700 24.800l-9.400 5.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg><span aria-hidden="true" translate="no">PROSKILL</span></div><div class="wrap"><span class="brand">PRO MARKET</span><h1>Qish bozori ochildi</h1><p>Kurtkadan mandaringacha hammasi bir joyda. Punktga yetkazish bepul${D.set.cash?`, har xariddan ${D.set.cash}% bonus qaytadi`:''}.</p><a class="btn" href="#turkum-bayram">Yangi yil bozoriga kirish</a></div></div>
+return`<div class="hero"><div class="wrap"><h1 class="big${last=='bosh'?' still':''}" aria-label="PROSKILL">${[...'PROSKILL'].map((c,i)=>`<i data-l="${c}" style="--i:${i}"></i>`).join('')}</h1><p>PRO MARKET qish bozori ochildi: kurtkadan mandaringacha hammasi bir joyda. Punktga yetkazish bepul${D.set.cash?`, har xariddan ${D.set.cash}% bonus qaytadi`:''}.</p><a class="btn" href="#turkum-bayram">Yangi yil bozoriga kirish</a></div></div>
 <div class="snowband"><nav class="wrap cats" aria-label="Turkumlar">${D.cats.map(c=>`<a href="#turkum-${esc(c.id)}">${img(c.pic)}<span>${esc(c.n)}</span></a>`).join('')}</nav></div>
 ${row('deals','Kun aksiyalari',deals,deals.length?`<span class="clock" id="clock" data-t="${Math.min(...deals.map(p=>p.until))}" aria-label="Tugashiga qoldi"></span>`:'')}
 ${D.banners.length?`<section class="band wrap promo">${D.banners.map(b=>`<div style="background:${/^#[0-9a-f]{6}$/i.test(b.bg)?b.bg:'#c81e3c'}">${b.pic?img(b.pic,'class="deco"'):''}<h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><a class="btn ghost" href="#${esc(b.href)}">${esc(b.btn)}</a></div>`).join('')}</section>`:''}
@@ -813,6 +821,8 @@ const picList=k=>k=='rev'?shots:k=='ed'?ed.imgs:upc[k];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.target.closest('dialog a'))ACT.close();if(e.target.tagName=='DIALOG')e.target.close();if(!e.target.closest('.search'))sug.hidden=true;if(!b)return;if(ACT[b.dataset.a](b.dataset.i,+b.dataset.v,b)!==false){save();draw()}});
 document.addEventListener('keydown',e=>{if($('#zoom').open&&/Arrow(Left|Right)/.test(e.key)&&pop.l.length>1)ACT.znav(0,e.key=='ArrowLeft'?-1:1);else if(document.activeElement?.id=='gal'&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();const n=get(sel.id).imgs.length;ACT.shot(Math.max(0,Math.min(n-1,sel.k+(e.key=='ArrowLeft'?-1:1))))}});
 main.addEventListener('scroll',e=>{if(e.target.id=='gal'){const k=Math.round(e.target.scrollLeft/e.target.clientWidth);if(k!=sel.k){sel.k=k;document.querySelectorAll('.thumbs button').forEach((b,n)=>b.setAttribute('aria-pressed',n==k))}}},true);
+
+document.addEventListener('pointerdown',e=>{const l=e.target.closest?.('.big i');if(l){l.classList.remove('hop');void l.offsetWidth;l.classList.add('hop')}});
 
 /* ---- maydonlar va shakllar ---- */
 const setE=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,i)=>o[i],ed)[l]=v};
