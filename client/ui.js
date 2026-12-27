@@ -8,7 +8,7 @@ const NOPIC='<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" hei
 const img=(u,x='')=>u?`<img src="${esc(src(u))}" alt="" width="640" height="640" loading="${DEMO&&!PICS?'eager':'lazy'}" ${x}>`:NOPIC,pic=p=>img(p.imgs[0]);
 
 // S: shu qurilmada saqlanadigan holat; bazadagi maʼlumotlar D ichida
-const KEY=DEMO?'qorbozor-sinov':'qorbozor',S={cart:[],fav:[],cmp:[],seen:[],hist:[],city:'Toshkent',point:0,promo:null,cyr:false,snow:null};
+const KEY=DEMO?'qorbozor-sinov':'qorbozor',S={cart:[],fav:[],cmp:[],seen:[],hist:[],city:'Toshkent',point:0,promo:null,cyr:false,snow:null,ovoz:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 let D={me:null,products:[],cats:[],points:[],banners:[],shops:[],follow:[],watch:[],online:{},set:{plans:{}}},ME=null;
 let syT,syL='';const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(ME){clearTimeout(syT);syT=setTimeout(()=>{const s={cart:S.cart,fav:S.fav,cmp:S.cmp},j=JSON.stringify(s);if(j!=syL&&ME){syL=j;api('state',s).catch(()=>syL='')}},900)}};
