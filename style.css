@@ -142,7 +142,7 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{grid-template-columns:62px minmax(0,1fr)}.prow>.row{grid-column:1/-1}.chats{grid-template-columns:minmax(0,1fr)}.shopc{padding:12px}.shopc .mini>span{width:44px;height:44px}.steps{font-size:13px}.steps small{display:none}.ch{padding-left:56px}#zoom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#zoom .big1{grid-column:1/-1;grid-row:2}#zoom .zn{grid-row:3}#zoom .zn:last-child{justify-self:end}#zoom .zx{grid-column:2;justify-self:end}#demo a{margin-left:0}.buy .row .btn{padding-inline:14px}}
 @media(max-width:760px){#demo a{display:none}#demo .wrap{gap:4px 8px;padding-block:5px 8px}#demo span{width:100%}}
 #giftform .btn{flex-shrink:0;width:auto}
-@media print{#kirish,#oxiri,#fx,#sky,#scene,header>*,footer,.tab,#demo,.btn,h1,#toast{display:none!important}body{background:#fff;padding:0}}
+@media print{#iz,#kirish,#oxiri,#fx,#sky,#scene,header>*,footer,.tab,#demo,.btn,h1,#toast{display:none!important}body{background:#fff;padding:0}}
 
 .figs b{font-size:clamp(19px,2vw,26px);white-space:nowrap}.acc .figs{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 
@@ -196,3 +196,4 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 #oxiri{position:relative;z-index:1;display:grid;place-items:center;padding:44px 16px;background:linear-gradient(135deg,#1b6bf0,#0a2a7a)}#oxiri>div{display:flex;align-items:center;gap:22px}#oxiri .miya{width:112px}#oxiri .soz{width:min(48vw,220px);overflow:visible}#oxiri:not(.kor) *{animation-play-state:paused}
 @keyframes tebran{30%{transform:rotate(-13deg)}65%{transform:rotate(10deg)}}@keyframes nur{0%{background-position:130% 0}28%,100%{background-position:-30% 0}}@keyframes xabar{from{transform:translateY(60px) scale(.9);opacity:0}}@keyframes oyna{from{transform:translateY(26px) scale(.94);opacity:0}}@keyframes fonk{from{opacity:0}}@keyframes tush2{from{transform:translateY(-8px);opacity:0}}@keyframes chiq{0%{transform:scale(0)}14%{transform:scale(1.15)}22%,84%{transform:none;opacity:1}100%{transform:scale(.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero .btn::after,#toast,dialog[open],dialog[open]::backdrop,#sug,.tab .ic,.nav .ic,.btn .ic{animation:none!important}.card,.card .pic img,.cats img,.shopc,.promo .deco{transition:none!important}}
+#iz{position:fixed;inset:0;width:100%;height:100%;z-index:71;pointer-events:none}
