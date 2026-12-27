@@ -9,7 +9,7 @@ def page(demo,mini=False):
         js=['const DEMO=true,PICS="%s",IMGS=%s;'%('../public/' if mini else '',json.dumps(imgs,indent=0)),r('data.js'),core]
     else:
         js=['const DEMO=false,PICS="",IMGS={};',re.search(r'const CREDITS=.*?;\nconst CITY=.*?;\n',r('data.js'),re.S)[0],*[re.search(r'^const %s=.*;$'%k,core,re.M)[0] for k in('SLOTS','STATUS','REASONS')]]
-    js+=[r('client/%s.js'%f) for f in ['ui','shop','account','admin','tg']+(['demo'] if demo else [])+['snow','start']]
+    js+=[r('client/%s.js'%f) for f in ['ui','shop','account','admin','tg']+(['demo'] if demo else [])+['snow','fx','start']]
     h=r('shell.html')
     if mini:
         h=h.replace('<!--KUT-->','<div class="wrap page"><h1>PRO MARKET</h1><p>Yuklanmoqda…</p></div>').replace('<!--LIB-->','<script src="../vendor/sql-asm.js"></script>')

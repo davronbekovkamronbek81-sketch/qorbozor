@@ -142,7 +142,7 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 @media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{grid-template-columns:62px minmax(0,1fr)}.prow>.row{grid-column:1/-1}.chats{grid-template-columns:minmax(0,1fr)}.shopc{padding:12px}.shopc .mini>span{width:44px;height:44px}.steps{font-size:13px}.steps small{display:none}.ch{padding-left:56px}#zoom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#zoom .big1{grid-column:1/-1;grid-row:2}#zoom .zn{grid-row:3}#zoom .zn:last-child{justify-self:end}#zoom .zx{grid-column:2;justify-self:end}#demo a{margin-left:0}.buy .row .btn{padding-inline:14px}}
 @media(max-width:760px){#demo a{display:none}#demo .wrap{gap:4px 8px;padding-block:5px 8px}#demo span{width:100%}}
 #giftform .btn{flex-shrink:0;width:auto}
-@media print{#kirish,#sky,#scene,header>*,footer,.tab,#demo,.btn,h1,#toast{display:none!important}body{background:#fff;padding:0}}
+@media print{#kirish,#oxiri,#fx,#sky,#scene,header>*,footer,.tab,#demo,.btn,h1,#toast{display:none!important}body{background:#fff;padding:0}}
 
 .figs b{font-size:clamp(19px,2vw,26px);white-space:nowrap}.acc .figs{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 
@@ -170,10 +170,29 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 #kirish{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:linear-gradient(135deg,#1b6bf0,#0a2a7a);cursor:pointer;animation:kyoq 0s 6s forwards}
 #kirish>div{display:flex;align-items:center;gap:clamp(20px,3vw,44px);transition:scale .55s cubic-bezier(.5,0,.8,.4)}#kirish .miya{width:clamp(150px,21vw,300px)}#kirish .soz{width:clamp(230px,33vw,470px);overflow:visible}
 @media(max-aspect-ratio:1/1){#kirish>div{flex-direction:column;gap:34px}#kirish .miya{width:min(48vw,290px)}#kirish .soz{width:min(66vw,400px)}}
-#kirish .miya path{stroke-dasharray:1 2;animation:chiz 1s calc(var(--i)*.13s + .05s) cubic-bezier(.5,.1,.3,1) both}
-#kirish circle{transform-box:fill-box;transform-origin:center;animation:nuqta .45s calc(var(--i)*.1s + .95s) cubic-bezier(.3,1.7,.5,1) both}
-#kirish .s1{animation:soz1 .7s .75s cubic-bezier(.2,.8,.3,1) both}#kirish .s2{animation:soz2 .6s 1.25s ease-out both}
+.psk .miya path{stroke-dasharray:1 2;animation:chiz 1s calc(var(--i)*.13s + .05s) cubic-bezier(.5,.1,.3,1) both}
+.psk circle{transform-box:fill-box;transform-origin:center;animation:nuqta .45s calc(var(--i)*.1s + .95s) cubic-bezier(.3,1.7,.5,1) both}
+.psk .s1{animation:soz1 .7s .75s cubic-bezier(.2,.8,.3,1) both}.psk .s2{animation:soz2 .6s 1.25s ease-out both}
 #kirish.och{opacity:0;pointer-events:none;transition:opacity .5s .08s}#kirish.och>div{scale:1.18}
 .intro .big i,.intro .big i::after{animation-play-state:paused}
 @keyframes chiz{0%{stroke-dashoffset:1.02;opacity:0}8%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}@keyframes nuqta{from{transform:scale(0)}}@keyframes soz1{from{transform:translateX(-34px);clip-path:inset(-20% 100% -20% 0)}to{transform:none;clip-path:inset(-20% -5% -20% 0)}}@keyframes soz2{from{opacity:0;transform:translateY(16px)}}@keyframes kyoq{to{visibility:hidden}}
-@media(prefers-reduced-motion:reduce){#kirish *{animation:none!important}#kirish.och>div{scale:1}}
+@media(prefers-reduced-motion:reduce){.psk *{animation:none!important}#kirish.och>div{scale:1}}
+
+/* ---- effektlar (client/fx.js bilan birga) ---- */
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}#fx>i{position:absolute;border-radius:3px}#fx>.heart{color:var(--anor)}#fx>.heart svg{fill:currentColor}#fx>.snow{color:#fff}#fx>i svg{width:100%;height:100%}#fx>i.heart{display:block;border-radius:0}
+#fx .uch{position:absolute;object-fit:cover;border-radius:18px;box-shadow:0 14px 34px #04182b80}
+.btn,.chip,.add,.rnd{position:relative;overflow:hidden}.tolqin{position:absolute;border-radius:50%;background:currentColor;pointer-events:none}
+.btn,.chip,.add,.rnd,.heart,.stars button,.tab a{transition:scale .18s,background-color .2s,color .2s}.btn:active,.chip:active,.add:active,.rnd:active,.tab a:active{scale:.95}.heart:active,.stars button:active{scale:.82}
+#scene{overflow:hidden}#scene::before{transform:translateY(var(--y,0))}
+.card{transition:translate .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}.card .pic{overflow:hidden}.card .pic img{transition:scale .5s cubic-bezier(.2,.8,.3,1)}
+.card .pic::after,.hero .btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#fff0 42%,#ffffff8c 50%,#fff0 58%) 130% 0/300% 100% no-repeat;pointer-events:none}
+.cats img{transition:scale .35s cubic-bezier(.2,.9,.3,1.4),rotate .35s}.logo svg{transition:rotate .4s cubic-bezier(.2,.9,.3,1.6)}.shopc,.promo .deco{transition:translate .3s,scale .6s}
+@media(hover:hover){.card:hover{translate:0 -7px;box-shadow:0 20px 38px #04182b70}.card:hover .pic img{scale:1.07}.card:hover .pic::after{background-position:-30% 0;transition:background-position .8s}.cats a:hover img{scale:1.1;rotate:-5deg}.logo:hover svg{rotate:-12deg}.shopc:hover{translate:0 -5px}.promo>:hover .deco{scale:1.06}.nav a:hover .ic{animation:tebran .5s}.btn:hover .ic{animation:tebran .5s}}
+.hero .btn::after{animation:nur 4.5s 3s ease-in-out infinite}
+#toast{animation:xabar .42s cubic-bezier(.2,.9,.3,1.25)}dialog[open]{animation:oyna .32s cubic-bezier(.2,.9,.3,1.1)}dialog[open]::backdrop{animation:fonk .3s}#sug{animation:tush2 .2s ease-out}
+.cols30 i{transform-origin:50% 100%}.bars i b,.hb i b{transform-origin:0 50%}
+.tab [aria-current] .ic{animation:sakra .5s cubic-bezier(.3,.6,.4,1)}
+.bayram{position:absolute;left:50%;top:42%;width:132px;height:132px;margin:-66px;animation:chiq 2.3s both}.bayram svg{width:100%;height:100%;filter:drop-shadow(0 14px 30px #04182b90)}.bayram circle{fill:#0a6b4b}.bayram path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;animation:chiz .5s .3s ease-out both}
+#oxiri{position:relative;z-index:1;display:grid;place-items:center;padding:44px 16px;background:linear-gradient(135deg,#1b6bf0,#0a2a7a)}#oxiri>div{display:flex;align-items:center;gap:22px}#oxiri .miya{width:112px}#oxiri .soz{width:min(48vw,220px);overflow:visible}#oxiri:not(.kor) *{animation-play-state:paused}
+@keyframes tebran{30%{transform:rotate(-13deg)}65%{transform:rotate(10deg)}}@keyframes nur{0%{background-position:130% 0}28%,100%{background-position:-30% 0}}@keyframes xabar{from{transform:translateY(60px) scale(.9);opacity:0}}@keyframes oyna{from{transform:translateY(26px) scale(.94);opacity:0}}@keyframes fonk{from{opacity:0}}@keyframes tush2{from{transform:translateY(-8px);opacity:0}}@keyframes chiq{0%{transform:scale(0)}14%{transform:scale(1.15)}22%,84%{transform:none;opacity:1}100%{transform:scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero .btn::after,#toast,dialog[open],dialog[open]::backdrop,#sug,.tab .ic,.nav .ic,.btn .ic{animation:none!important}.card,.card .pic img,.cats img,.shopc,.promo .deco{transition:none!important}}
