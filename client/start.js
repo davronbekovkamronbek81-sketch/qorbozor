@@ -119,6 +119,10 @@ addEventListener('hashchange',()=>{delete main.dataset.open;draw()});setInterval
 const poll=(p,t)=>setInterval(()=>{const k=p();if(k&&ME&&!document.hidden&&!busy&&Q[k]?.ok){Q[k].ok=false;use(k)}},t);
 poll(()=>last=='chat'&&'chat',4e3);poll(()=>last=='boshqaruv-chat'&&'chats',5e3);poll(()=>last=='boshqaruv-chat'&&ch&&'chat-one?u='+ch,4e3);poll(()=>last=='buyurtmalar'&&!ret&&'orders',12e3);poll(()=>/^boshqaruv/.test(last)&&'admin',15e3);
 setInterval(()=>{if(ME&&!document.hidden)api('pulse').then(p=>{if(ME&&(p.unread!=ME.unread||p.chat!=ME.chat)){Object.assign(ME,p);draw()}}).catch(()=>{})},2e4);
+// kirish ekrani logotip chizilib boʻlguncha turadi, bosilsa darhol ochiladi
+const kir=$('#kirish');function ochil(){if(!document.body.classList.contains('intro'))return;document.body.classList.remove('intro');kir.classList.add('och');setTimeout(()=>kir.remove(),700)}
+const kirEnd=()=>setTimeout(ochil,Math.max(0,(calm?1200:2500)-performance.now()));let tayyor=false;
+kir.addEventListener('click',()=>tayyor&&ochil());document.addEventListener('keydown',()=>tayyor&&ochil(),{once:false});
 async function begin(d){if(d?.F){draft=d.draft;Object.assign(F,d.F);Object.assign(co,d.co);sel=d.sel;ed=d.ed;edBack=d.edBack;shots=d.shots;last=location.hash.slice(1)}main.innerHTML=page('PRO MARKET','<p role="status">Yuklanmoqda…</p>');
-try{if(DEMO)await demoStart();await tgStart();await load();draw()}catch(e){console.error(e);main.innerHTML=page('Doʻkon ochilmadi',`<div class="white"><p>${esc(e.message)}</p></div>`)}if(S.cyr)script()}
+try{if(DEMO)await demoStart();await tgStart();await load();draw()}catch(e){console.error(e);main.innerHTML=page('Doʻkon ochilmadi',`<div class="white"><p>${esc(e.message)}</p></div>`)}if(S.cyr)script();tayyor=true;kirEnd()}
 {const hot=window.claude?.hot;hot?.snapshot(()=>({draft:Object.fromEntries(Object.entries(draft).filter(([k])=>!/^(a-pass|w-)/.test(k))),F,co,sel,ed,edBack,shots}));hot?.ready?hot.ready(begin):begin(hot?.data)}
