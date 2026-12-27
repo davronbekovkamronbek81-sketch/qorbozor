@@ -12,11 +12,11 @@ def page(demo,mini=False):
     js+=[r('client/%s.js'%f) for f in ['ui','shop','account','admin','tg']+(['demo'] if demo else [])+['snow','start']]
     h=r('shell.html')
     if mini:
-        h=h.replace('<!--KUT-->','<div class="wrap page"><h1>PROSKILL</h1><p>Yuklanmoqda…</p></div>').replace('<!--LIB-->','<script src="../vendor/sql-asm.js"></script>')
+        h=h.replace('<!--KUT-->','<div class="wrap page"><h1>PRO MARKET</h1><p>Yuklanmoqda…</p></div>').replace('<!--LIB-->','<script src="../vendor/sql-asm.js"></script>')
     if demo:
         h=h.replace('<!--DEMO-->','<div id="demo"></div>').replace('<!--NOTE-->','Sinov sayti: mahsulotlar, narxlar, baholar va savdo oʻylab topilgan. Yozganlaringiz faqat shu brauzerda saqlanadi. ').replace('<!--KUT-->','<div class="wrap kut"><div class="white"><h1>Sayt toʻliq ochilmadi</h1><p>Bu oyna katta faylning faqat boshini koʻrsatyapti, shuning uchun mahsulotlar chiqmadi. Sayt havolasini oching yoki index.html faylini yuklab olib, brauzerda oching.</p></div></div>').replace('<!--LIB-->','<script>'+r('vendor/sql-asm.js').replace('</script','<\\/script')+'</script>')
     else:
-        h=re.sub(r'<meta name="claude:search"[^>]*>','<meta name="description" content="PROSKILL: onlayn doʻkon, punktga bepul yetkazish."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">',h)
+        h=re.sub(r'<meta name="claude:search"[^>]*>','<meta name="description" content="PRO MARKET: onlayn doʻkon, punktga bepul yetkazish."><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">',h)
         h=h.replace('<!--KUT-->','').replace('<!--DEMO-->','').replace('<!--NOTE-->','').replace('<!--LIB-->','')
     return h.replace('/*CSS*/',r('style.css')).replace('/*JS*/','\n'.join(js))
 open('index.html','w',encoding='utf-8').write(page(True)); os.makedirs('mini',exist_ok=True); open('mini/index.html','w',encoding='utf-8').write(page(True,True)); open('public/index.html','w',encoding='utf-8').write(page(False))

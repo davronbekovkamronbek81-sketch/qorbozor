@@ -1,4 +1,4 @@
-# PROSKILL
+# PRO MARKET
 
 Onlayn bozor: sayt, server, baza, Payme va Click bitta loyihada. Qoʻshimcha paket kerak emas, faqat **Node.js 22.13+**.
 

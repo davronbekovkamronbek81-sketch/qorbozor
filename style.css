@@ -152,3 +152,4 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 .kut{padding-block:32px;visibility:hidden;animation:kut 0s 6s forwards}.kut .white{padding:28px;display:grid;gap:10px;max-width:640px}.kut h1{color:var(--ink);font-size:28px;margin:0}@keyframes kut{to{visibility:visible}}
 
 .brand{display:none}@media(max-width:760px){.brand{display:block;font:600 21px/1.2 Unbounded,sans-serif;margin-bottom:14px}.hero .wrap{padding-top:26px}}
+.logo b{white-space:nowrap}

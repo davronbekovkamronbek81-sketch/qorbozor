@@ -4,7 +4,7 @@ let F=freshF(),show=24,sel={},star=5,plan=12,filtOpen=false,shots=[];
 const cols=()=>innerWidth<=760?2:Math.max(1,Math.floor((Math.min(innerWidth,1272)-14)/226));
 const popular=(a,b)=>b.sold-a.sold||b.rn-a.rn;
 function home(){const l=all(),n=cols()*(cols()<3?3:2),deals=l.filter(isDeal),sale=l.filter(p=>off(p)&&!isDeal(p)).sort((a,b)=>off(b)-off(a)).slice(0,12),seen=S.seen.map(get).filter(Boolean);
-return`<div class="hero"><div class="wrap"><span class="brand">PROSKILL</span><h1>Qish bozori ochildi</h1><p>Kurtkadan mandaringacha hammasi bir joyda. Punktga yetkazish bepul${D.set.cash?`, har xariddan ${D.set.cash}% bonus qaytadi`:''}.</p><a class="btn" href="#turkum-bayram">Yangi yil bozoriga kirish</a></div></div>
+return`<div class="hero"><div class="wrap"><span class="brand">PRO MARKET</span><h1>Qish bozori ochildi</h1><p>Kurtkadan mandaringacha hammasi bir joyda. Punktga yetkazish bepul${D.set.cash?`, har xariddan ${D.set.cash}% bonus qaytadi`:''}.</p><a class="btn" href="#turkum-bayram">Yangi yil bozoriga kirish</a></div></div>
 <div class="snowband"><nav class="wrap cats" aria-label="Turkumlar">${D.cats.map(c=>`<a href="#turkum-${esc(c.id)}">${img(c.pic)}<span>${esc(c.n)}</span></a>`).join('')}</nav></div>
 ${row('deals','Kun aksiyalari',deals,deals.length?`<span class="clock" id="clock" data-t="${Math.min(...deals.map(p=>p.until))}" aria-label="Tugashiga qoldi"></span>`:'')}
 ${D.banners.length?`<section class="band wrap promo">${D.banners.map(b=>`<div style="background:${/^#[0-9a-f]{6}$/i.test(b.bg)?b.bg:'#c81e3c'}">${b.pic?img(b.pic,'class="deco"'):''}<h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><a class="btn ghost" href="#${esc(b.href)}">${esc(b.btn)}</a></div>`).join('')}</section>`:''}
