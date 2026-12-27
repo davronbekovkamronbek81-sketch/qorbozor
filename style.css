@@ -153,3 +153,7 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 
 .brand{display:none}@media(max-width:760px){.brand{display:block;font:600 21px/1.2 Unbounded,sans-serif;margin-bottom:14px}.hero .wrap{padding-top:26px}}
 .logo b{white-space:nowrap}
+
+/* bosh sahifa suratidagi logotip: harflar ustida qor, tagida soya */
+.sign{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;align-items:center;gap:.16em;font:600 clamp(70px,9.4vw,138px)/1 Unbounded,"Golos Text",sans-serif;letter-spacing:-.03em;color:#c81e3c;pointer-events:none}.sign span{text-shadow:0 -.035em 0 #fff,0 -.06em .02em #fff,0 .05em .02em #7d1127,0 .13em .16em #0f334999}.sign svg{width:1.15em;height:1.15em;flex:none;filter:drop-shadow(0 .06em .08em #0f334999)}
+@media(max-width:760px){.sign{font-size:clamp(38px,13.6vw,92px);bottom:64px}.sign svg{position:absolute;bottom:calc(100% - .02em);width:1.5em;height:1.5em}}

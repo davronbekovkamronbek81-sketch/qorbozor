@@ -160,6 +160,10 @@ input[type=color]{padding:4px!important}#zoom{width:min(94vw,820px);padding:12px
 .brand{display:none}@media(max-width:760px){.brand{display:block;font:600 21px/1.2 Unbounded,sans-serif;margin-bottom:14px}.hero .wrap{padding-top:26px}}
 .logo b{white-space:nowrap}
 
+/* bosh sahifa suratidagi logotip: harflar ustida qor, tagida soya */
+.sign{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;align-items:center;gap:.16em;font:600 clamp(70px,9.4vw,138px)/1 Unbounded,"Golos Text",sans-serif;letter-spacing:-.03em;color:#c81e3c;pointer-events:none}.sign span{text-shadow:0 -.035em 0 #fff,0 -.06em .02em #fff,0 .05em .02em #7d1127,0 .13em .16em #0f334999}.sign svg{width:1.15em;height:1.15em;flex:none;filter:drop-shadow(0 .06em .08em #0f334999)}
+@media(max-width:760px){.sign{font-size:clamp(38px,13.6vw,92px);bottom:64px}.sign svg{position:absolute;bottom:calc(100% - .02em);width:1.5em;height:1.5em}}
+
 </style></head><body>
 <div id="scene" aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas>
 <header style="display:contents"><div id="demo"></div><div class="top" style="position:relative;z-index:2"><div class="wrap"><button data-a="cityopen" data-ic="pin"><span id="city">Toshkent</span></button><a class="y" href="#punktlar">Topshirish punktlari</a><span class="gap"></span><a class="x" href="#sotuvchi">Sotuvchi boʻlish</a><a class="x" href="#yordam">Yordam</a><a class="y" href="#buyurtmalar">Buyurtmalarim</a><a id="staffl" href="#boshqaruv" hidden>Boshqaruv</a><button id="snowb" data-a="snow" data-ic="snow" aria-pressed="true">Qor</button><button id="lang" data-a="lang">Ўзбекча</button></div></div>
@@ -530,7 +534,7 @@ let F=freshF(),show=24,sel={},star=5,plan=12,filtOpen=false,shots=[];
 const cols=()=>innerWidth<=760?2:Math.max(1,Math.floor((Math.min(innerWidth,1272)-14)/226));
 const popular=(a,b)=>b.sold-a.sold||b.rn-a.rn;
 function home(){const l=all(),n=cols()*(cols()<3?3:2),deals=l.filter(isDeal),sale=l.filter(p=>off(p)&&!isDeal(p)).sort((a,b)=>off(b)-off(a)).slice(0,12),seen=S.seen.map(get).filter(Boolean);
-return`<div class="hero"><div class="wrap"><span class="brand">PRO MARKET</span><h1>Qish bozori ochildi</h1><p>Kurtkadan mandaringacha hammasi bir joyda. Punktga yetkazish bepul${D.set.cash?`, har xariddan ${D.set.cash}% bonus qaytadi`:''}.</p><a class="btn" href="#turkum-bayram">Yangi yil bozoriga kirish</a></div></div>
+return`<div class="hero"><div class="sign" role="img" aria-label="PROSKILL"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 16h30l-3 20H8z" fill="#c81e3c"/><path d="M13 17q0-12 7-12t7 12" fill="none" stroke="#fff" stroke-width="3"/><path d="M3 17q2-6 8-4 5-4 9 0 5-4 9 0 6-2 8 4-3 5-7 1-4 5-8 0-4 5-9 0-5 4-10-1z" fill="#fff"/><path d="M20 22v11M15.300 24.800l9.400 5.500M24.700 24.800l-9.400 5.500" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></svg><span aria-hidden="true" translate="no">PROSKILL</span></div><div class="wrap"><span class="brand">PRO MARKET</span><h1>Qish bozori ochildi</h1><p>Kurtkadan mandaringacha hammasi bir joyda. Punktga yetkazish bepul${D.set.cash?`, har xariddan ${D.set.cash}% bonus qaytadi`:''}.</p><a class="btn" href="#turkum-bayram">Yangi yil bozoriga kirish</a></div></div>
 <div class="snowband"><nav class="wrap cats" aria-label="Turkumlar">${D.cats.map(c=>`<a href="#turkum-${esc(c.id)}">${img(c.pic)}<span>${esc(c.n)}</span></a>`).join('')}</nav></div>
 ${row('deals','Kun aksiyalari',deals,deals.length?`<span class="clock" id="clock" data-t="${Math.min(...deals.map(p=>p.until))}" aria-label="Tugashiga qoldi"></span>`:'')}
 ${D.banners.length?`<section class="band wrap promo">${D.banners.map(b=>`<div style="background:${/^#[0-9a-f]{6}$/i.test(b.bg)?b.bg:'#c81e3c'}">${b.pic?img(b.pic,'class="deco"'):''}<h2>${esc(b.title)}</h2><p>${esc(b.text)}</p><a class="btn ghost" href="#${esc(b.href)}">${esc(b.btn)}</a></div>`).join('')}</section>`:''}
