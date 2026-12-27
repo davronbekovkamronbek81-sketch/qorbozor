@@ -11,6 +11,8 @@ const hash=async(p,s=hex(crypto.getRandomValues(new Uint8Array(16))))=>s+':'+(cr
 Object.assign(DS,{get:(q,...a)=>rows(q,a,1)[0],all:(q,...a)=>rows(q,a),run,tx(f){if(depth)return f();DB.run('BEGIN');depth=1;try{const r=f();DB.run('COMMIT');return r}catch(e){DB.run('ROLLBACK');throw e}finally{depth=0}},hash,good:async(p,h)=>!!h&&h==await hash(p,h.split(':')[0]),limit(){},payUrl:()=>'#tolov',digits:n=>String(10**(n-1)+rnd(9*10**(n-1))),id:n=>Array.from({length:n},()=>AZ[rnd(AZ.length)]).join(''),saveImg:x=>x,tell(){},login(x,u){sess=u.id},logout(){sess=0},midnight:()=>new Date().setHours(24,0,0,0)});
 DB.run('PRAGMA foreign_keys=ON;'+SCHEMA);SHOP=makeShop(DS);sess=old?.sess||0;
 if(!DS.get('SELECT 1 FROM products'))await demoSeed();
+// sotuvdan olingan namuna, avval ochgan qurilmalarda ham yoʻqolsin
+run("UPDATE products SET status='deleted',imgs='[]' WHERE sample=1 AND nm='Shisha archa shari'");
 // namuna aksiyalar har kuni yangilanadi, eskirgan toʻlovlar yopiladi
 run('UPDATE products SET until=? WHERE sample=1 AND deal>0 AND until<?',DS.midnight(),Date.now());SHOP.sweep();keepDb();setInterval(()=>SHOP.sweep(),6e4)}
 const who=()=>sess?DS.get('SELECT * FROM users WHERE id=? AND blocked=0',sess):undefined;
